@@ -1,7 +1,11 @@
 The `optimize` command is the primary command. It finds all of the videos in a target directory, and re-encodes them into HEVC/h.265.
 
 - While it's processing a video, it will have an **.optimizing** tag (i.e. `video.optimizing.mp4`)
-- After processing, the tag will change to optimized (i.e. `video.optimized.mp4`)
+- After processing, the tag will change to **.optimized** (i.e. `video.optimized.mp4`)
+
+If an outage occurs while optimizing, simply re-run the command against the same directory. If a video with `.optimizing` is encountered, it is deleted and the original is reprocessed.
+
+After a directory is fully processed, you may run the [health](health.md) command to get a grade on how well it did, the [purge](purge.md) command to remove the original video files, and the [untag](untag.md) command to safely remove the `.optimized` tags from the file names.
 
 ### `--crf` flag (defualt: 28)
 Use the crf to adjust the tradeoff between detail preservation and file size. It can be anywhere from 0-51. The "best" value is subject and varies between files. It's encouraged you experiment with a small sample of videos (like if you're optimizing a season of a show), at varying crf values, and visually comparing the results. A feature will be released soon™ to aid with process.
